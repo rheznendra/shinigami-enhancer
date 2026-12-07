@@ -4,7 +4,7 @@
 // @license      MIT
 // @namespace    https://github.com/rheznendra
 // @homepage     https://github.com/rheznendra/shinigami-enhancer
-// @version      1.4.0
+// @version      1.4.1
 // @author       RZ
 // @match        https://s1.shinigami.mx/*
 // @icon         https://raw.githubusercontent.com/rheznendra/shinigami-enhancer/refs/heads/main/icon.png
@@ -62,6 +62,7 @@
 	// Shared Toast Notification Helper
 	// ==========================================
 	let toastTimeout = null
+
 	function showToast(message) {
 		if (!document.body) return
 		let toast = document.getElementById('shinigami-enhancer-toast')
@@ -69,24 +70,24 @@
 			toast = document.createElement('div')
 			toast.id = 'shinigami-enhancer-toast'
 			toast.style.cssText = `
-	position: fixed;
-	bottom: 24px;
-	left: 50%;
-	transform: translateX(-50%);
-	z-index: 999999;
-	background: rgba(24, 24, 27, 0.94);
-	color: #f4f4f5;
-	border: 1px solid rgba(255, 255, 255, 0.14);
-	border-radius: 999px;
-	padding: 8px 16px;
-	font-family: system-ui, -apple-system, sans-serif;
-	font-size: 13px;
-	font-weight: 500;
-	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-	pointer-events: none;
-	opacity: 0;
-	transition: opacity 0.18s ease;
-	`
+position: fixed;
+bottom: 24px;
+left: 50%;
+transform: translateX(-50%);
+z-index: 999999;
+background: rgba(24, 24, 27, 0.94);
+color: #f4f4f5;
+border: 1px solid rgba(255, 255, 255, 0.14);
+border-radius: 999px;
+padding: 8px 16px;
+font-family: system-ui, -apple-system, sans-serif;
+font-size: 13px;
+font-weight: 500;
+box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+pointer-events: none;
+opacity: 0;
+transition: opacity 0.18s ease;
+`
 			document.body.appendChild(toast)
 		}
 		toast.textContent = message
@@ -253,35 +254,35 @@
 	const SCROLLBAR_CSS = `
 /* 1. Show scrollbars on all containers without altering overflow behavior */
 *, *::before, *::after {
-	scrollbar-width: auto !important;
-	-ms-overflow-style: auto !important;
+scrollbar-width: auto !important;
+-ms-overflow-style: auto !important;
 }
 
 /* 2. Force WebKit (Chrome/Brave/Edge) scrollbars to paint visibly */
 *::-webkit-scrollbar {
-	display: block !important;
-	width: 8px !important;
-	height: 1px !important;
+display: block !important;
+width: 8px !important;
+height: 1px !important;
 }
 
 *::-webkit-scrollbar-track {
-	background: rgba(0, 0, 0, 0.2) !important;
+background: rgba(0, 0, 0, 0.2) !important;
 }
 
 *::-webkit-scrollbar-thumb {
-	background: rgba(150, 150, 150, 0.6) !important;
-	border-radius: 6px !important;
+background: rgba(150, 150, 150, 0.6) !important;
+border-radius: 6px !important;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-	background: rgba(180, 180, 180, 0.9) !important;
+background: rgba(180, 180, 180, 0.9) !important;
 }
 
 /* 3. Keep Radix UI custom ScrollArea thumbs visible */
 [data-radix-scroll-area-scrollbar] {
-	opacity: 1 !important;
-	visibility: visible !important;
-	display: flex !important;
+opacity: 1 !important;
+visibility: visible !important;
+display: flex !important;
 }
 `
 
@@ -307,7 +308,7 @@
 	}
 
 	// ==========================================
-	// Feature 3: Mobile Pull to Refresh (Circular Disc, Excludes /chapter/*)
+	// Feature 3: Mobile Pull to Refresh (Circular Disc, Replaces Built-in Everywhere)
 	// ==========================================
 	const PTR_INDICATOR_ID = 'shinigami-ptr-indicator'
 	const PTR_STYLE_ID = 'shinigami-ptr-style'
@@ -320,7 +321,7 @@
 	let ptrRefreshing = false
 
 	function isPullToRefreshExcludedRoute() {
-		return /^\/chapter(\/|$)/i.test(location.pathname)
+		return false
 	}
 
 	function isAtScrollTop(target) {
@@ -339,44 +340,55 @@
 		const style = document.createElement('style')
 		style.id = PTR_STYLE_ID
 		style.textContent = `
-	@keyframes shinigami-ptr-spin {
-	from { transform: rotate(0deg); }
-	to { transform: rotate(360deg); }
-	}
-	#${PTR_INDICATOR_ID} {
-	position: fixed;
-	top: 0;
-	left: 50%;
-	width: 44px;
-	height: 44px;
-	margin-left: -22px;
-	border-radius: 50%;
-	background: #333538;
-	border: 1px solid rgba(255, 255, 255, 0.14);
-	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	z-index: 999999;
-	pointer-events: none;
-	opacity: 0;
-	transform: translate3d(0, -56px, 0) scale(0.85);
-	will-change: transform, opacity;
-	}
-	#${PTR_INDICATOR_ID} svg {
-	width: 22px;
-	height: 22px;
-	color: #9ca3af;
-	transition: color 0.15s ease;
-	will-change: transform;
-	}
-	#${PTR_INDICATOR_ID}.is-ready svg {
-	color: #f3f4f6;
-	}
-	#${PTR_INDICATOR_ID}.is-spinning svg {
-	color: #f3f4f6;
-	animation: shinigami-ptr-spin 0.65s linear infinite;
-	}
+/* Hide site's built-in pull-to-refresh indicator */
+[data-testid*="pull-to-refresh" i],
+[data-testid*="ptr" i],
+[data-testid*="refresh-indicator" i],
+[class*="pull-to-refresh" i],
+[class*="pullToRefresh" i] {
+display: none !important;
+opacity: 0 !important;
+visibility: hidden !important;
+pointer-events: none !important;
+}
+@keyframes shinigami-ptr-spin {
+from { transform: rotate(0deg); }
+to { transform: rotate(360deg); }
+}
+#${PTR_INDICATOR_ID} {
+position: fixed;
+top: 0;
+left: 50%;
+width: 44px;
+height: 44px;
+margin-left: -22px;
+border-radius: 50%;
+background: #333538;
+border: 1px solid rgba(255, 255, 255, 0.14);
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
+display: flex;
+align-items: center;
+justify-content: center;
+z-index: 999999;
+pointer-events: none;
+opacity: 0;
+transform: translate3d(0, -56px, 0) scale(0.85);
+will-change: transform, opacity;
+}
+#${PTR_INDICATOR_ID} svg {
+width: 22px;
+height: 22px;
+color: #9ca3af;
+transition: color 0.15s ease;
+will-change: transform;
+}
+#${PTR_INDICATOR_ID}.is-ready svg {
+color: #f3f4f6;
+}
+#${PTR_INDICATOR_ID}.is-spinning svg {
+color: #f3f4f6;
+animation: shinigami-ptr-spin 0.65s linear infinite;
+}
 `
 		;(document.head || document.body).appendChild(style)
 	}
@@ -389,13 +401,13 @@
 			el = document.createElement('div')
 			el.id = PTR_INDICATOR_ID
 			el.innerHTML = `
-	<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-		<path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-		<path d="M3 3v5h5"></path>
-		<path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
-		<path d="M16 16h5v5"></path>
-	</svg>
-	`
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+	<path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+	<path d="M3 3v5h5"></path>
+	<path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+	<path d="M16 16h5v5"></path>
+</svg>
+`
 			document.body.appendChild(el)
 		}
 		return el
@@ -423,7 +435,6 @@
 		if (
 			ptrRefreshing ||
 			!state.mobilePullToRefresh ||
-			isPullToRefreshExcludedRoute() ||
 			e.touches.length !== 1
 		) {
 			ptrActive = false
@@ -453,6 +464,9 @@
 			return
 		}
 
+		// Block the site's built-in image-refresh PTR from triggering while pulling down at top
+		e.stopImmediatePropagation()
+
 		const damped = PTR_THRESHOLD * 1.45 * (1 - Math.exp(-dy / 220))
 		if (damped < 8) return
 
@@ -473,11 +487,12 @@
 		}
 	}
 
-	function onPtrTouchEnd() {
+	function onPtrTouchEnd(e) {
 		if (!ptrActive) return
 		ptrActive = false
 
-		if (ptrReady && !isPullToRefreshExcludedRoute()) {
+		if (ptrReady) {
+			e.stopImmediatePropagation()
 			ptrRefreshing = true
 			const indicator = getPtrIndicator()
 			if (indicator) {
@@ -500,22 +515,42 @@
 	}
 
 	function applyPullToRefresh() {
-		if (!state.mobilePullToRefresh || ptrAttached) return
-		window.addEventListener('touchstart', onPtrTouchStart, {
+		if (!state.mobilePullToRefresh) return
+		ensurePtrStyle()
+		if (ptrAttached) return
+		document.addEventListener('touchstart', onPtrTouchStart, {
 			passive: true,
+			capture: true,
 		})
-		window.addEventListener('touchmove', onPtrTouchMove, { passive: true })
-		window.addEventListener('touchend', onPtrTouchEnd, { passive: true })
-		window.addEventListener('touchcancel', onPtrTouchEnd, { passive: true })
+		document.addEventListener('touchmove', onPtrTouchMove, {
+			passive: true,
+			capture: true,
+		})
+		document.addEventListener('touchend', onPtrTouchEnd, {
+			passive: true,
+			capture: true,
+		})
+		document.addEventListener('touchcancel', onPtrTouchEnd, {
+			passive: true,
+			capture: true,
+		})
 		ptrAttached = true
 	}
 
 	function removePullToRefresh() {
 		if (ptrAttached) {
-			window.removeEventListener('touchstart', onPtrTouchStart)
-			window.removeEventListener('touchmove', onPtrTouchMove)
-			window.removeEventListener('touchend', onPtrTouchEnd)
-			window.removeEventListener('touchcancel', onPtrTouchEnd)
+			document.removeEventListener('touchstart', onPtrTouchStart, {
+				capture: true,
+			})
+			document.removeEventListener('touchmove', onPtrTouchMove, {
+				capture: true,
+			})
+			document.removeEventListener('touchend', onPtrTouchEnd, {
+				capture: true,
+			})
+			document.removeEventListener('touchcancel', onPtrTouchEnd, {
+				capture: true,
+			})
 			ptrAttached = false
 		}
 		ptrActive = false
@@ -566,7 +601,9 @@
 			`https://api.shinigami.io/v1/chapter/detail/${chapterId}`,
 			{
 				method: 'GET',
-				headers: { Accept: 'application/json' },
+				headers: {
+					Accept: 'application/json',
+				},
 			},
 		)
 			.then((res) => (res.ok ? res.json() : null))
@@ -781,69 +818,69 @@
 			style = document.createElement('style')
 			style.id = bttTokens.styleId
 			style.textContent = `
-	[data-testid="reader-floating-nav-jump"],
-	[data-testid="site-footer-desktop"] > div:nth-of-type(2) > button {
-		display: none !important;
+[data-testid="reader-floating-nav-jump"],
+[data-testid="site-footer-desktop"] > div:nth-of-type(2) > button {
+	display: none !important;
+}
+.${bttTokens.btnClass} {
+	position: fixed !important;
+	right: 16px !important;
+	bottom: 24px !important;
+	width: 48px !important;
+	height: 48px !important;
+	border-radius: 50% !important;
+	background: rgba(24, 24, 27, 0.9) !important;
+	color: #f4f4f5 !important;
+	border: 1px solid rgba(255, 255, 255, 0.16) !important;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38) !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	cursor: pointer !important;
+	z-index: 999998 !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	opacity: 0 !important;
+	visibility: hidden !important;
+	pointer-events: none !important;
+	transform: translateY(10px) scale(0.95) !important;
+	transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease, background-color 0.15s ease !important;
+	-webkit-tap-highlight-color: transparent !important;
+}
+@media (max-width: 425px) {
+	[data-testid="reader-floating-nav"] {
+	bottom: 138px !important;
+	}
+}
+@media (max-width: 768px) {
+	[data-testid="reader-floating-nav"] {
+	right: 148px !important;
+	bottom: calc(25px + env(safe-area-inset-bottom)) !important;
 	}
 	.${bttTokens.btnClass} {
-		position: fixed !important;
-		right: 16px !important;
-		bottom: 24px !important;
-		width: 48px !important;
-		height: 48px !important;
-		border-radius: 50% !important;
-		background: rgba(24, 24, 27, 0.9) !important;
-		color: #f4f4f5 !important;
-		border: 1px solid rgba(255, 255, 255, 0.16) !important;
-		box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38) !important;
-		display: flex !important;
-		align-items: center !important;
-		justify-content: center !important;
-		cursor: pointer !important;
-		z-index: 999998 !important;
-		padding: 0 !important;
-		margin: 0 !important;
-		opacity: 0 !important;
-		visibility: hidden !important;
-		pointer-events: none !important;
-		transform: translateY(10px) scale(0.95) !important;
-		transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease, background-color 0.15s ease !important;
-		-webkit-tap-highlight-color: transparent !important;
+	bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
 	}
-	@media (max-width: 425px) {
-		[data-testid="reader-floating-nav"] {
-		bottom: 138px !important;
-		}
-	}
-	@media (max-width: 768px) {
-		[data-testid="reader-floating-nav"] {
-		right: 148px !important;
-		bottom: calc(25px + env(safe-area-inset-bottom)) !important;
-		}
-		.${bttTokens.btnClass} {
-		bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
-		}
-	}
-	.${bttTokens.btnClass}.${bttTokens.visibleClass} {
-		opacity: 1 !important;
-		visibility: visible !important;
-		pointer-events: auto !important;
-		transform: translateY(0) scale(1) !important;
-	}
-	.${bttTokens.btnClass}:hover {
-		background: rgba(39, 39, 42, 0.98) !important;
-		border-color: rgba(255, 255, 255, 0.3) !important;
-	}
-	.${bttTokens.btnClass}:active {
-		transform: translateY(0) scale(0.92) !important;
-	}
-	.${bttTokens.btnClass} svg {
-		width: 20px !important;
-		height: 20px !important;
-		pointer-events: none !important;
-		display: block !important;
-	}
-	`
+}
+.${bttTokens.btnClass}.${bttTokens.visibleClass} {
+	opacity: 1 !important;
+	visibility: visible !important;
+	pointer-events: auto !important;
+	transform: translateY(0) scale(1) !important;
+}
+.${bttTokens.btnClass}:hover {
+	background: rgba(39, 39, 42, 0.98) !important;
+	border-color: rgba(255, 255, 255, 0.3) !important;
+}
+.${bttTokens.btnClass}:active {
+	transform: translateY(0) scale(0.92) !important;
+}
+.${bttTokens.btnClass} svg {
+	width: 20px !important;
+	height: 20px !important;
+	pointer-events: none !important;
+	display: block !important;
+}
+`
 			;(document.head || document.body).appendChild(style)
 		}
 
@@ -862,14 +899,17 @@
 			btn.className = bttTokens.btnClass
 			btn.setAttribute(bttTokens.dataAttr, '1')
 			btn.innerHTML = `
-	<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-		<path d="M12 19V5"></path>
-		<path d="M5 12l7-7 7 7"></path>
-	</svg>
-	`
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+	<path d="M12 19V5"></path>
+	<path d="M5 12l7-7 7 7"></path>
+</svg>
+`
 			btn.addEventListener('click', () => {
 				clearTimeout(bttHideTimer)
-				window.scrollTo({ top: 0, behavior: 'smooth' })
+				window.scrollTo({
+					top: 0,
+					behavior: 'smooth',
+				})
 				if (
 					lastScrollTarget &&
 					lastScrollTarget !== document &&
@@ -961,10 +1001,10 @@
 			const style = document.createElement('style')
 			style.id = HOME_TOP_BAR_STYLE_ID
 			style.textContent = `
-	[data-testid="reader-floating-nav"] {
-		display: none !important;
-	}
-	`
+[data-testid="reader-floating-nav"] {
+	display: none !important;
+}
+`
 			styleTarget.appendChild(style)
 		}
 
@@ -1011,18 +1051,18 @@
 		const style = document.createElement('style')
 		style.id = HIDE_BARS_STYLE_ID
 		style.textContent = `
-	[data-testid="reader-top-bar-surface"],
-	[data-testid="reader-bottom-bar"] {
-	transition: transform 220ms ease, right 260ms ease !important;
-	}
-	html.${HIDE_BARS_CLASS} [data-testid="reader-top-bar-surface"] {
-	transform: translateY(-100%) !important;
-	pointer-events: none !important;
-	}
-	html.${HIDE_BARS_CLASS} [data-testid="reader-bottom-bar"] {
-	transform: translateY(100%) !important;
-	pointer-events: none !important;
-	}
+[data-testid="reader-top-bar-surface"],
+[data-testid="reader-bottom-bar"] {
+transition: transform 220ms ease, right 260ms ease !important;
+}
+html.${HIDE_BARS_CLASS} [data-testid="reader-top-bar-surface"] {
+transform: translateY(-100%) !important;
+pointer-events: none !important;
+}
+html.${HIDE_BARS_CLASS} [data-testid="reader-bottom-bar"] {
+transform: translateY(100%) !important;
+pointer-events: none !important;
+}
 `
 		target.appendChild(style)
 	}
@@ -1161,56 +1201,56 @@
 			style = document.createElement('style')
 			style.id = stbTokens.styleId
 			style.textContent = `
+.${stbTokens.btnClass} {
+	position: fixed !important;
+	right: 22px !important;
+	bottom: 24px !important;
+	width: 44px !important;
+	height: 44px !important;
+	border-radius: 50% !important;
+	background: rgba(24, 24, 27, 0.9) !important;
+	color: #f4f4f5 !important;
+	border: 1px solid rgba(255, 255, 255, 0.16) !important;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38) !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	cursor: pointer !important;
+	z-index: 999998 !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	opacity: 0 !important;
+	visibility: hidden !important;
+	pointer-events: none !important;
+	transform: translateY(10px) scale(0.95) !important;
+	transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease, background-color 0.15s ease !important;
+	-webkit-tap-highlight-color: transparent !important;
+}
+@media (max-width: 768px) {
 	.${stbTokens.btnClass} {
-		position: fixed !important;
-		right: 22px !important;
-		bottom: 24px !important;
-		width: 44px !important;
-		height: 44px !important;
-		border-radius: 50% !important;
-		background: rgba(24, 24, 27, 0.9) !important;
-		color: #f4f4f5 !important;
-		border: 1px solid rgba(255, 255, 255, 0.16) !important;
-		box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38) !important;
-		display: flex !important;
-		align-items: center !important;
-		justify-content: center !important;
-		cursor: pointer !important;
-		z-index: 999998 !important;
-		padding: 0 !important;
-		margin: 0 !important;
-		opacity: 0 !important;
-		visibility: hidden !important;
-		pointer-events: none !important;
-		transform: translateY(10px) scale(0.95) !important;
-		transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease, background-color 0.15s ease !important;
-		-webkit-tap-highlight-color: transparent !important;
+	bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
 	}
-	@media (max-width: 768px) {
-		.${stbTokens.btnClass} {
-		bottom: calc(86px + env(safe-area-inset-bottom, 0px)) !important;
-		}
-	}
-	.${stbTokens.btnClass}.${stbTokens.visibleClass} {
-		opacity: 1 !important;
-		visibility: visible !important;
-		pointer-events: auto !important;
-		transform: translateY(0) scale(1) !important;
-	}
-	.${stbTokens.btnClass}:hover {
-		background: rgba(39, 39, 42, 0.98) !important;
-		border-color: rgba(255, 255, 255, 0.3) !important;
-	}
-	.${stbTokens.btnClass}:active {
-		transform: translateY(0) scale(0.92) !important;
-	}
-	.${stbTokens.btnClass} svg {
-		width: 20px !important;
-		height: 20px !important;
-		pointer-events: none !important;
-		display: block !important;
-	}
-	`
+}
+.${stbTokens.btnClass}.${stbTokens.visibleClass} {
+	opacity: 1 !important;
+	visibility: visible !important;
+	pointer-events: auto !important;
+	transform: translateY(0) scale(1) !important;
+}
+.${stbTokens.btnClass}:hover {
+	background: rgba(39, 39, 42, 0.98) !important;
+	border-color: rgba(255, 255, 255, 0.3) !important;
+}
+.${stbTokens.btnClass}:active {
+	transform: translateY(0) scale(0.92) !important;
+}
+.${stbTokens.btnClass} svg {
+	width: 20px !important;
+	height: 20px !important;
+	pointer-events: none !important;
+	display: block !important;
+}
+`
 			;(document.head || document.body).appendChild(style)
 		}
 
@@ -1222,11 +1262,11 @@
 			btn.className = stbTokens.btnClass
 			btn.setAttribute(stbTokens.dataAttr, '1')
 			btn.innerHTML = `
-	<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-		<path d="M12 5v14"></path>
-		<path d="M19 12l-7 7-7-7"></path>
-	</svg>
-	`
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+	<path d="M12 5v14"></path>
+	<path d="M19 12l-7 7-7-7"></path>
+</svg>
+`
 			btn.addEventListener('click', () => {
 				const target = document.querySelector(
 					'[data-testid="strip-end-card-mount"]',
@@ -1284,7 +1324,9 @@
 			window.removeEventListener(
 				'scroll',
 				updateScrollToBottomVisibility,
-				{ capture: true },
+				{
+					capture: true,
+				},
 			)
 			stbAttached = false
 		}
@@ -1298,12 +1340,17 @@
 	const HIDE_PREMIUM_STYLE_ID = 'shinigami-hide-premium-upselling-style'
 	const HIDE_PREMIUM_CHAT_STYLE_ID = 'shinigami-hide-premium-chat-style'
 	const USER_ME_ROUTE_CLASS = 'shinigami-route-user-me'
+	const COMMUNITY_HOME_ROUTE_CLASS = 'shinigami-route-community-home'
 	const COMMUNITY_CHAT_ROUTE_CLASS = 'shinigami-route-community-chat'
 
 	function syncHidePremiumRouteClasses() {
 		document.documentElement.classList.toggle(
 			USER_ME_ROUTE_CLASS,
 			/^\/user\/me(\/|$)/i.test(location.pathname),
+		)
+		document.documentElement.classList.toggle(
+			COMMUNITY_HOME_ROUTE_CLASS,
+			/^\/community\/?$/i.test(location.pathname),
 		)
 		document.documentElement.classList.toggle(
 			COMMUNITY_CHAT_ROUTE_CLASS,
@@ -1319,47 +1366,42 @@
 		const target = document.head || document.body
 		if (!target) return
 
-		let style = document.getElementById(HIDE_PREMIUM_STYLE_ID)
-		if (!style) {
-			style = document.createElement('style')
+		if (!document.getElementById(HIDE_PREMIUM_STYLE_ID)) {
+			const style = document.createElement('style')
 			style.id = HIDE_PREMIUM_STYLE_ID
 			style.textContent = `
-	/* 1. Main navbar last item */
-	nav[aria-label="Main"] > div > ul > li:last-child {
-		display: none !important;
-	}
-	/* 2. Profile dropdown menu second item */
-	[role="menu"] [role="menuitem"]:nth-of-type(2) {
-		display: none !important;
-	}
-	/* 3. Profile upgrade card on /user/me */
-	html.${USER_ME_ROUTE_CLASS} [data-testid="profile-upgrade-card"] {
-		display: none !important;
-	}
-	/* 4. Footer premium upsell links (mobile & desktop) */
-	div[data-testid="site-footer-mobile"] > div:nth-of-type(2) div[role="group"] a:first-of-type,
-	div[data-testid="site-footer-desktop"] div[role="group"]:has(~ div[role="group"]) ~ div[role="group"]:nth-of-type(n) a:first-of-type {
-		display: none !important;
-	}
-	`
-			target.appendChild(style)
-		} else if (style.parentNode?.lastElementChild !== style) {
+/* 1. Main navbar last item */
+nav[aria-label="Main"] > div > ul > li:last-child {
+	display: none !important;
+}
+/* 2. Profile dropdown menu second item */
+[role="menu"] [role="menuitem"]:nth-of-type(2) {
+	display: none !important;
+}
+/* 3. Profile upgrade card on /user/me */
+html.${USER_ME_ROUTE_CLASS} [data-testid="profile-upgrade-card"] {
+	display: none !important;
+}
+/* 4. Footer premium upsell links (mobile & desktop) */
+div[data-testid="site-footer-mobile"] > div:nth-of-type(2) div[role="group"] a:first-of-type,
+div[data-testid="site-footer-desktop"] div[role="group"]:has(~ div[role="group"]) ~ div[role="group"]:nth-of-type(n) a:first-of-type {
+	display: none !important;
+}
+`
 			target.appendChild(style)
 		}
 
-		// Sub-feature: Also hide premium chat (.mini-sb first child when 2+ child divs exist)
+		// Sub-feature: Also hide premium chat (/community & /community/chat/*)
 		if (state.alsoHidePremiumChat) {
-			let chatStyle = document.getElementById(HIDE_PREMIUM_CHAT_STYLE_ID)
-			if (!chatStyle) {
-				chatStyle = document.createElement('style')
+			if (!document.getElementById(HIDE_PREMIUM_CHAT_STYLE_ID)) {
+				const chatStyle = document.createElement('style')
 				chatStyle.id = HIDE_PREMIUM_CHAT_STYLE_ID
 				chatStyle.textContent = `
-		html.${COMMUNITY_CHAT_ROUTE_CLASS} [data-testid="room-sidebar"] .mini-sb:has(> div:nth-child(2)) > div:first-child {
+	html.${COMMUNITY_HOME_ROUTE_CLASS} [data-testid="community-home-sidebar"] > [data-testid="community-home-sidebar-scroll"] > [data-testid="community-channel-group"]:nth-of-type(3),
+	html.${COMMUNITY_CHAT_ROUTE_CLASS} [data-testid="room-sidebar"] .mini-sb:has(> div:nth-child(2)) > div:nth-of-type(2) {
 		display: none !important;
-		}
-	`
-				target.appendChild(chatStyle)
-			} else if (chatStyle.parentNode?.lastElementChild !== chatStyle) {
+	}
+`
 				target.appendChild(chatStyle)
 			}
 		} else {
@@ -1370,6 +1412,7 @@
 	function removeHidePremiumUpselling() {
 		document.documentElement.classList.remove(
 			USER_ME_ROUTE_CLASS,
+			COMMUNITY_HOME_ROUTE_CLASS,
 			COMMUNITY_CHAT_ROUTE_CLASS,
 		)
 		document.getElementById(HIDE_PREMIUM_STYLE_ID)?.remove()
@@ -1420,10 +1463,21 @@
 					try {
 						json = JSON.parse(res.responseText)
 					} catch (_) {}
-					resolve({ status: res.status, json })
+					resolve({
+						status: res.status,
+						json,
+					})
 				},
-				onerror: () => resolve({ status: 0, json: null }),
-				ontimeout: () => resolve({ status: 0, json: null }),
+				onerror: () =>
+					resolve({
+						status: 0,
+						json: null,
+					}),
+				ontimeout: () =>
+					resolve({
+						status: 0,
+						json: null,
+					}),
 			})
 		})
 	}
@@ -1771,66 +1825,66 @@
 		const style = document.createElement('style')
 		style.id = BOTTOM_COMMENTS_STYLE_ID
 		style.textContent = `
-	/* Hide bottom toolbar comments toggle, reaction bar, built-in end-card comments button, and moved comment header close button */
-	button[data-tour="comments"],
-	[data-comment-section-root] [data-testid="reaction-bar"],
-	[data-testid="end-card-comments"],
-	[data-testid="end-card-stack"] [data-testid="comment-header-actions"] > button:nth-of-type(2) {
-	display: none !important;
-	}
+/* Hide bottom toolbar comments toggle, reaction bar, built-in end-card comments button, and moved comment header close button */
+button[data-tour="comments"],
+[data-comment-section-root] [data-testid="reaction-bar"],
+[data-testid="end-card-comments"],
+[data-testid="end-card"] [data-testid="comment-header-actions"] > button:nth-of-type(2) {
+display: none !important;
+}
 
-	/* Expand end-card to 100% max-width */
-	[data-testid="end-card-stack"] > [data-testid="end-card"] {
-	max-width: 100% !important;
-	width: 100% !important;
-	}
+/* Expand end-card to 100% max-width */
+[data-testid="end-card"] {
+max-width: 100% !important;
+width: 100% !important;
+}
 
-	[role="menuitemcheckbox"] {
-	cursor: pointer !important;
-	}
+[role="menuitemcheckbox"] {
+cursor: pointer !important;
+}
 
-	/* Smooth transition for the sticky comment input wrapper (desktop & mobile) */
-	[${STICKY_COMMENT_BOX_ATTR}="true"],
-	[data-testid="end-card-stack"] div:has(> [data-testid="composer-collapsed"]),
-	[data-testid="end-card-stack"] div:has(> [data-testid="focus-handoff-proxy"]) {
-	transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease !important;
-	}
+/* Smooth transition for the sticky comment input wrapper (desktop & mobile) */
+[${STICKY_COMMENT_BOX_ATTR}="true"],
+[data-testid="end-card"] div:has(> [data-testid="composer-collapsed"]),
+[data-testid="end-card"] div:has(> [data-testid="focus-handoff-proxy"]) {
+transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease !important;
+}
 
-	/* Hide sticky comment box only when the toolbar is visible on screen */
-	html.${TOOLBAR_VISIBLE_CLASS} [${STICKY_COMMENT_BOX_ATTR}="true"],
-	html.${TOOLBAR_VISIBLE_CLASS} [data-testid="end-card-stack"] div:has(> [data-testid="composer-collapsed"]),
-	html.${TOOLBAR_VISIBLE_CLASS} [data-testid="end-card-stack"] div:has(> [data-testid="focus-handoff-proxy"]) {
-	opacity: 0 !important;
-	visibility: hidden !important;
-	pointer-events: none !important;
-	transform: translateY(12px) !important;
-	}
+/* Hide sticky comment box only when the toolbar is visible on screen */
+html.${TOOLBAR_VISIBLE_CLASS} [${STICKY_COMMENT_BOX_ATTR}="true"],
+html.${TOOLBAR_VISIBLE_CLASS} [data-testid="end-card"] div:has(> [data-testid="composer-collapsed"]),
+html.${TOOLBAR_VISIBLE_CLASS} [data-testid="end-card"] div:has(> [data-testid="focus-handoff-proxy"]) {
+opacity: 0 !important;
+visibility: hidden !important;
+pointer-events: none !important;
+transform: translateY(12px) !important;
+}
 
-	/* Style the moved comment section inside end-card-stack */
-	[data-testid="end-card-stack"] [data-comment-section-root="true"] {
-	position: static !important;
-	inset: auto !important;
-	transform: none !important;
-	width: 100% !important;
-	max-width: 100% !important;
-	height: auto !important;
-	max-height: none !important;
-	min-height: 0 !important;
-	opacity: 1 !important;
-	visibility: visible !important;
-	pointer-events: auto !important;
-	border-radius: var(--sg-radius-lg, 12px) !important;
-	background: var(--sg-surface-1, rgba(24, 24, 27, 0.7)) !important;
-	border: 1px solid rgba(255, 255, 255, 0.1) !important;
-	padding: 16px !important;
-	overflow: visible !important;
-	}
+/* Style the moved comment section inside end-card */
+[data-testid="end-card"] [data-comment-section-root="true"] {
+position: static !important;
+inset: auto !important;
+transform: none !important;
+width: 100% !important;
+max-width: 100% !important;
+height: auto !important;
+max-height: none !important;
+min-height: 0 !important;
+opacity: 1 !important;
+visibility: visible !important;
+pointer-events: auto !important;
+border-radius: var(--sg-radius-lg, 12px) !important;
+background: var(--sg-surface-1, rgba(24, 24, 27, 0.7)) !important;
+border: 1px solid rgba(255, 255, 255, 0.1) !important;
+padding: 16px !important;
+overflow: visible !important;
+}
 
-	[data-testid="end-card-stack"] [data-comment-section-root="true"] > div {
-	max-height: none !important;
-	height: auto !important;
-	overflow: visible !important;
-	}
+[data-testid="end-card"] [data-comment-section-root="true"] > div {
+max-height: none !important;
+height: auto !important;
+overflow: visible !important;
+}
 `
 		target.appendChild(style)
 	}
@@ -1874,10 +1928,8 @@
 			bottomCommentsStep = 'idle'
 		}
 
-		const endCardStack = document.querySelector(
-			'[data-testid="end-card-stack"]',
-		)
-		if (!endCardStack) return
+		const endCard = document.querySelector('[data-testid="end-card"]')
+		if (!endCard) return
 
 		const commentRoot = document.querySelector(
 			'[data-comment-section-root="true"]',
@@ -1893,13 +1945,13 @@
 			return
 		}
 
-		// Step 2: Once mounted, save its original sidebar position, move it into end-card-stack, and close React's drawer
-		if (commentRoot && commentRoot.parentElement !== endCardStack) {
-			if (!endCardStack.contains(commentRoot)) {
+		// Step 2: Once mounted, save its original sidebar position, move it into end-card, and close React's drawer
+		if (commentRoot && commentRoot.parentElement !== endCard) {
+			if (!endCard.contains(commentRoot)) {
 				bottomCommentsOriginalParent = commentRoot.parentElement
 				bottomCommentsOriginalNextSibling = commentRoot.nextSibling
 			}
-			endCardStack.appendChild(commentRoot)
+			endCard.appendChild(commentRoot)
 			bottomCommentsStep = 'moved_closing'
 
 			setTimeout(() => {
@@ -1917,15 +1969,15 @@
 		}
 
 		// Step 3: Tag the sticky/fixed comment input wrapper regardless of viewport
-		const composerAnchor = endCardStack.querySelector(
+		const composerAnchor = endCard.querySelector(
 			'[data-testid="composer-collapsed"], [data-testid="focus-handoff-proxy"]',
 		)
 		if (
 			composerAnchor &&
-			!endCardStack.querySelector(`[${STICKY_COMMENT_BOX_ATTR}="true"]`)
+			!endCard.querySelector(`[${STICKY_COMMENT_BOX_ATTR}="true"]`)
 		) {
 			let el = composerAnchor.parentElement
-			while (el && el !== endCardStack) {
+			while (el && el !== endCard) {
 				if (
 					['sticky', 'fixed'].includes(getComputedStyle(el).position)
 				) {
@@ -1949,7 +2001,9 @@
 			window.removeEventListener(
 				'transitionend',
 				onBottomCommentsTransitionEnd,
-				{ capture: true },
+				{
+					capture: true,
+				},
 			)
 			bottomCommentsListenersAttached = false
 		}
@@ -2008,13 +2062,14 @@
 			style = document.createElement('style')
 			style.id = HOME_SIMPLE_MODE_STYLE_ID
 			style.textContent = `
-        html.${HOME_ROUTE_CLASS} .layout-nav-clearance > div > div:nth-child(1),
-        html.${HOME_ROUTE_CLASS} .layout-nav-clearance > div > div:nth-child(2) {
-			display: none !important;
-        }
-		html.${HOME_ROUTE_CLASS} .layout-nav-clearance > div > div:last-child {
-			margin-top: 1rem !important;
-        }`
+	html.${HOME_ROUTE_CLASS} .layout-nav-clearance > div > div:nth-child(1),
+	html.${HOME_ROUTE_CLASS} .layout-nav-clearance > div > div:nth-child(2),
+	html.${HOME_ROUTE_CLASS} .layout-nav-clearance > div > div:nth-child(3) > div > div:first-child > div > div:nth-last-child(-n+3) {
+		display: none !important;
+	}
+	html.${HOME_ROUTE_CLASS} .layout-nav-clearance > div > div:last-child {
+		margin-top: 1rem !important;
+	}`
 			target.appendChild(style)
 		} else if (style.parentNode?.lastElementChild !== style) {
 			target.appendChild(style)
@@ -2037,14 +2092,21 @@
 	function loadMirrorSessionState() {
 		try {
 			const raw = sessionStorage.getItem(MIRROR_SESSION_KEY)
-			if (!raw) return { active: false, targetCount: 20 }
+			if (!raw)
+				return {
+					active: false,
+					targetCount: 20,
+				}
 			const parsed = JSON.parse(raw)
 			return {
 				active: Boolean(parsed?.active),
 				targetCount: Math.max(20, Number(parsed?.targetCount) || 20),
 			}
 		} catch (_) {
-			return { active: false, targetCount: 20 }
+			return {
+				active: false,
+				targetCount: 20,
+			}
 		}
 	}
 
@@ -2156,7 +2218,11 @@
 		const contentWrap = tabBarSection?.nextElementSibling
 		if (!section || !contentWrap) return null
 
-		return { section, tabBar, contentWrap }
+		return {
+			section,
+			tabBar,
+			contentWrap,
+		}
 	}
 
 	function getMirrorColumnsPerRow(contentWrap) {
@@ -2193,29 +2259,29 @@
 		const style = document.createElement('style')
 		style.id = MIRROR_TAB_STYLE_ID
 		style.textContent = `
-      [data-shinigami-tabbar-override="true"] > div:not([${MIRROR_TAB_ATTR}]):not([data-shinigami-pending-tab="true"]) {
-        background-color: var(--sg-neutral-fill, rgba(255, 255, 255, 0.06)) !important;
-        background-image: none !important;
-      }
-      [data-shinigami-tabbar-override="true"] > div:not([${MIRROR_TAB_ATTR}]):not([data-shinigami-pending-tab="true"]) svg {
-        color: var(--sg-accent-light) !important;
-      }
-      [data-shinigami-tabbar-override="true"] > div:not([${MIRROR_TAB_ATTR}]):not([data-shinigami-pending-tab="true"]) span {
-        font-weight: 400 !important;
-        color: rgb(238, 238, 238) !important;
-      }
+	[data-shinigami-tabbar-override="true"] > div:not([${MIRROR_TAB_ATTR}]):not([data-shinigami-pending-tab="true"]) {
+	background-color: var(--sg-neutral-fill, rgba(255, 255, 255, 0.06)) !important;
+	background-image: none !important;
+	}
+	[data-shinigami-tabbar-override="true"] > div:not([${MIRROR_TAB_ATTR}]):not([data-shinigami-pending-tab="true"]) svg {
+	color: var(--sg-accent-light) !important;
+	}
+	[data-shinigami-tabbar-override="true"] > div:not([${MIRROR_TAB_ATTR}]):not([data-shinigami-pending-tab="true"]) span {
+	font-weight: 400 !important;
+	color: rgb(238, 238, 238) !important;
+	}
 
-      [data-shinigami-tabbar-override="true"] > div[data-shinigami-pending-tab="true"] {
-        background-color: var(--sg-userscript-accent-bg, #facc15) !important;
-      }
-      [data-shinigami-tabbar-override="true"] > div[data-shinigami-pending-tab="true"] svg,
-      [data-shinigami-tabbar-override="true"] > div[data-shinigami-pending-tab="true"] span {
-        color: var(--sg-accent-fg) !important;
-      }
-      [data-shinigami-tabbar-override="true"] > div[data-shinigami-pending-tab="true"] span {
-        font-weight: 500 !important;
-      }
-    `
+	[data-shinigami-tabbar-override="true"] > div[data-shinigami-pending-tab="true"] {
+	background-color: var(--sg-userscript-accent-bg, #facc15) !important;
+	}
+	[data-shinigami-tabbar-override="true"] > div[data-shinigami-pending-tab="true"] svg,
+	[data-shinigami-tabbar-override="true"] > div[data-shinigami-pending-tab="true"] span {
+	color: var(--sg-accent-fg) !important;
+	}
+	[data-shinigami-tabbar-override="true"] > div[data-shinigami-pending-tab="true"] span {
+	font-weight: 500 !important;
+	}
+`
 		target.appendChild(style)
 	}
 
@@ -2281,24 +2347,45 @@
 			.join('')
 
 		return `
-      <div class="flex flex-col flex-1 min-w-0" data-restore-key="${id}" data-restore-ns="manga">
-        <div class="flex flex-col card-item w-full cursor-pointer" data-state="closed">
-          <div class="flex flex-col bg-card rounded-lg overflow-hidden">
-            <div class="flex flex-col relative aspect-[3/4] bg-muted overflow-hidden w-full shrink-0">
-              <img alt="${title}" class="absolute inset-0 w-full h-full object-cover" decoding="async" loading="lazy" data-testid="card-comic-cover" src="${cover}">
-              ${badgeHtml}
-              <div style="position: absolute; bottom: 8px; right: 8px; width: 24px; height: 18px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: rgba(0, 0, 0, 0.45) 0px 1px 4px; overflow: hidden;">
-                <img alt="" src="${flagSrc}" style="width: 100%; height: 100%; object-fit: cover;">
-              </div>
-            </div>
-            <div class="flex flex-col p-2.5">
-              <span class="select-text text-foreground text-[13px] font-medium mb-2 line-clamp-1 min-h-[1lh] md:line-clamp-2 md:min-h-[2lh]">${title}</span>
-              <div class="flex flex-col gap-1">${chButtonsHtml}</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    `
+	<div class="flex flex-col flex-1 min-w-0" data-restore-key="${id}" data-restore-ns="manga">
+	<div class="flex flex-col card-item w-full cursor-pointer" data-state="closed">
+		<div class="flex flex-col bg-card rounded-lg overflow-hidden">
+		<div class="flex flex-col relative aspect-[3/4] bg-muted overflow-hidden w-full shrink-0">
+			<img alt="${title}" class="absolute inset-0 w-full h-full object-cover" decoding="async" loading="lazy" data-testid="card-comic-cover" src="${cover}">
+			${badgeHtml}
+			<div style="position: absolute; bottom: 8px; right: 8px; width: 24px; height: 18px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: rgba(0, 0, 0, 0.45) 0px 1px 4px; overflow: hidden;">
+			<img alt="" src="${flagSrc}" style="width: 100%; height: 100%; object-fit: cover;">
+			</div>
+		</div>
+		<div class="flex flex-col p-2.5">
+			<span class="select-text text-foreground text-[13px] font-medium mb-2 line-clamp-1 min-h-[1lh] md:line-clamp-2 md:min-h-[2lh]">${title}</span>
+			<div class="flex flex-col gap-1">${chButtonsHtml}</div>
+		</div>
+		</div>
+	</div>
+	</div>
+`
+	}
+
+	function buildMirrorSkeletonCardHtml() {
+		return `
+	<div class="flex flex-col flex-1 min-w-0 animate-pulse" aria-hidden="true">
+		<div class="flex flex-col w-full">
+			<div class="flex flex-col bg-card rounded-lg overflow-hidden">
+			<div class="flex flex-col relative aspect-[3/4] bg-muted overflow-hidden w-full shrink-0">
+				<div class="w-full h-full sg-neutral-fill"></div>
+			</div>
+			<div class="flex flex-col p-2.5">
+				<div class="h-4 w-4/5 rounded sg-neutral-fill mb-2"></div>
+				<div class="hidden md:block h-4 w-3/5 rounded sg-neutral-fill mb-2"></div>
+				<div class="flex flex-col gap-1">
+				<div class="h-[28px] w-full rounded-[5px] sg-neutral-fill-raised"></div>
+				<div class="h-[28px] w-full rounded-[5px] sg-neutral-fill"></div>
+				</div>
+			</div>
+			</div>
+		</div>
+	</div>`
 	}
 
 	function renderMirrorPanel(force = false) {
@@ -2353,46 +2440,65 @@
 		lastMirrorRenderSignature = signature
 
 		const rowsHtml = []
-		for (let i = 0; i < mirrorTabItems.length; i += cols) {
-			const slice = mirrorTabItems.slice(i, i + cols)
-			const cardsHtml = slice.map(buildMirrorCardHtml).join('')
-			const fillersCount = cols - slice.length
-			const fillersHtml =
-				fillersCount > 0
-					? Array.from({ length: fillersCount })
-							.map(
-								() =>
-									'<div class="flex flex-col flex-1 min-w-0"></div>',
-							)
-							.join('')
-					: ''
-			rowsHtml.push(
-				`<div class="flex flex-row" style="gap: 12px;">${cardsHtml}${fillersHtml}</div>`,
-			)
+		const isInitialSkeleton =
+			mirrorTabItems.length === 0 && mirrorTabLoading
+
+		if (isInitialSkeleton) {
+			const skeletonRows = 2
+			for (let r = 0; r < skeletonRows; r++) {
+				const cardsHtml = Array.from({
+					length: cols,
+				})
+					.map(() => buildMirrorSkeletonCardHtml())
+					.join('')
+				rowsHtml.push(
+					`<div class="flex flex-row" style="gap: 12px;">${cardsHtml}</div>`,
+				)
+			}
+		} else {
+			for (let i = 0; i < mirrorTabItems.length; i += cols) {
+				const slice = mirrorTabItems.slice(i, i + cols)
+				const cardsHtml = slice.map(buildMirrorCardHtml).join('')
+				const fillersCount = cols - slice.length
+				const fillersHtml =
+					fillersCount > 0
+						? Array.from({
+								length: fillersCount,
+							})
+								.map(
+									() =>
+										'<div class="flex flex-col flex-1 min-w-0"></div>',
+								)
+								.join('')
+						: ''
+				rowsHtml.push(
+					`<div class="flex flex-row" style="gap: 12px;">${cardsHtml}${fillersHtml}</div>`,
+				)
+			}
 		}
 
-		const loadMoreHtml = mirrorTabHasMore
-			? `
-        <div class="flex flex-col mx-auto w-full max-w-[1024px] px-[10px] md:px-6 py-4">
-          <div class="flex flex-row items-center justify-center pt-4">
-            <button type="button" data-mirror-load-more="true" class="flex flex-row items-center justify-center group shrink-0 gap-2 rounded-md shadow-none whitespace-nowrap outline-none transition-all border h-10 px-4 py-2 sg-neutral-fill border-transparent cursor-pointer" ${mirrorTabLoading ? 'disabled' : ''}>
-              <div class="flex flex-row items-center justify-center gap-2">
-                <span class="text-sm font-medium pointer-events-none transition-colors group-hover:text-accent-foreground select-text text-[#eee]">${mirrorTabLoading ? 'Memuat...' : 'Muat lainnya'}</span>
-              </div>
-            </button>
-          </div>
-        </div>
-      `
-			: ''
+		const loadMoreHtml =
+			mirrorTabItems.length > 0 && mirrorTabHasMore
+				? `
+			<div class="flex flex-col mx-auto w-full max-w-[1024px] px-[10px] md:px-6 py-4">
+				<div class="flex flex-row items-center justify-center pt-4">
+					<button type="button" data-mirror-load-more="true" class="flex flex-row items-center justify-center group shrink-0 gap-2 rounded-md shadow-none whitespace-nowrap outline-none transition-all border h-10 px-4 py-2 sg-neutral-fill border-transparent cursor-pointer" ${mirrorTabLoading ? 'disabled' : ''}>
+					<div class="flex flex-row items-center justify-center gap-2">
+						<span class="text-sm font-medium pointer-events-none transition-colors group-hover:text-accent-foreground select-text text-[#eee]">${mirrorTabLoading ? 'Memuat...' : 'Muat lainnya'}</span>
+					</div>
+					</button>
+				</div>
+			</div>`
+				: ''
 
 		mirrorPanel.innerHTML = `
-      <div class="flex flex-col mx-auto w-full max-w-[1024px] px-[10px] md:px-6 pt-3" data-queue-intro-scope="">
-        <div class="flex flex-col" style="gap: 12px;">
-          ${rowsHtml.join('')}
-        </div>
-      </div>
-      ${loadMoreHtml}
-    `
+	<div class="flex flex-col mx-auto w-full max-w-[1024px] px-[10px] md:px-6 pt-3" data-queue-intro-scope="">
+	<div class="flex flex-col" style="gap: 12px;">
+		${rowsHtml.join('')}
+	</div>
+	</div>
+	${loadMoreHtml}
+`
 
 		if (!state.homeChapterButtonLinks) {
 			mirrorPanel
@@ -2437,7 +2543,9 @@
 			const limit = Math.max(20, Number(customLimit) || 20)
 			const url = `https://api.shinigami.io/v1/manga/list?type=mirror&is_update=true&sort=latest&sort_order=desc&offset=${mirrorTabOffset}&limit=${limit}`
 			const res = await fetch(url, {
-				headers: { Accept: 'application/json' },
+				headers: {
+					Accept: 'application/json',
+				},
 			})
 			const json = await res.json()
 
@@ -2469,7 +2577,9 @@
 		if (!state.homeMirrorTab || !isHomeRoute()) return
 
 		if (!mirrorResizeAttached) {
-			window.addEventListener('resize', onMirrorResize, { passive: true })
+			window.addEventListener('resize', onMirrorResize, {
+				passive: true,
+			})
 			mirrorResizeAttached = true
 		}
 
@@ -2511,7 +2621,9 @@
 						renderMirrorPanel()
 					}
 				},
-				{ capture: true },
+				{
+					capture: true,
+				},
 			)
 		}
 
@@ -2652,6 +2764,10 @@
 				applyHomeMirrorTab()
 			}
 		}
+
+		if (state.hidePremiumUpselling) {
+			syncHidePremiumRouteClasses()
+		}
 	}
 
 	function hookHistoryNavigation() {
@@ -2729,7 +2845,9 @@
 		menuIds.forEach((id) => GM_unregisterMenuCommand(id))
 		menuIds = []
 
-		const opts = { autoClose: false }
+		const opts = {
+			autoClose: false,
+		}
 
 		const chapterLinkLabel = `${state.chapterCardLinkSeries ? '✅' : '❌'} Chapter Card as Link on Series`
 		menuIds.push(
